@@ -1,0 +1,20 @@
+name: whose-computer
+on: push
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "job started $(date -u +%T), machine booted $(uptime -s)"
+          echo "maker: $(cat /sys/class/dmi/id/sys_vendor)"
+          echo "cpu: $(lscpu | sed -n 's/^Model name: *//p'), $(nproc) cores for this job"
+          curl -s -m 3 -H Metadata:true "http://169.254.169.254/metadata/instance/compute?api-version=2021-02-01" \
+            | jq -r '"azure region: \(.location), size: \(.vmSize)"'
+          echo "a note from the first job" > ~/note.txt
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "job started $(date -u +%T), machine booted $(uptime -s)"
+          cat ~/note.txt || echo "the note is gone"

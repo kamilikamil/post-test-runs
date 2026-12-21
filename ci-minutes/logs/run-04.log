@@ -1,0 +1,49 @@
+install	Restore npm cache	﻿2026-12-20T10:43:09.5238567Z ##[group]Run actions/cache@v4
+install	Restore npm cache	2026-12-20T10:43:09.5239501Z with:
+install	Restore npm cache	2026-12-20T10:43:09.5240151Z   path: ~/.npm
+install	Restore npm cache	2026-12-20T10:43:09.5241342Z   key: Linux-npm-5b701293806fbcbf576a1e1a81b9ae72e3652b4c16eba21e9945f617f37e2031
+install	Restore npm cache	2026-12-20T10:43:09.5242829Z   restore-keys: Linux-npm-
+install	Restore npm cache	
+install	Restore npm cache	2026-12-20T10:43:09.5243890Z   enableCrossOsArchive: false
+install	Restore npm cache	2026-12-20T10:43:09.5244748Z   fail-on-cache-miss: false
+install	Restore npm cache	2026-12-20T10:43:09.5245555Z   lookup-only: false
+install	Restore npm cache	2026-12-20T10:43:09.5246272Z   save-always: false
+install	Restore npm cache	2026-12-20T10:43:09.5246977Z ##[endgroup]
+install	Restore npm cache	2026-12-20T10:43:09.6276827Z (node:2020) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+install	Restore npm cache	2026-12-20T10:43:09.6280839Z (Use `node --trace-deprecation ...` to show where the warning was created)
+install	Restore npm cache	2026-12-20T10:43:09.7693992Z Cache not found for input keys: Linux-npm-5b701293806fbcbf576a1e1a81b9ae72e3652b4c16eba21e9945f617f37e2031, Linux-npm-
+install	Install	﻿2026-12-20T10:43:09.7841385Z ##[group]Run nproc; node --version; npm --version; time npm ci
+install	Install	2026-12-20T10:43:09.7842925Z ^[[36;1mnproc; node --version; npm --version; time npm ci^[[0m
+install	Install	2026-12-20T10:43:09.7888010Z shell: /usr/bin/bash -e {0}
+install	Install	2026-12-20T10:43:09.7889170Z ##[endgroup]
+install	Install	2026-12-20T10:43:09.8019091Z 2
+install	Install	2026-12-20T10:43:09.8524929Z v24.24.0
+install	Install	2026-12-20T10:43:10.5710541Z 11.21.3
+install	Install	2026-12-20T10:43:13.7790810Z npm warn deprecated eslint@9.39.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+install	Install	2026-12-20T10:43:14.3411857Z 
+install	Install	2026-12-20T10:43:14.3413090Z added 127 packages, and audited 128 packages in 4s
+install	Install	2026-12-20T10:43:14.3415929Z 
+install	Install	2026-12-20T10:43:14.3416509Z 37 packages are looking for funding
+install	Install	2026-12-20T10:43:14.3417229Z   run `npm fund` for details
+install	Install	2026-12-20T10:43:14.3480233Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+install	Install	2026-12-20T10:43:14.3480816Z 
+install	Install	2026-12-20T10:43:14.3481598Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+install	Install	2026-12-20T10:43:14.3482309Z 2 vulnerabilities (1 moderate, 1 critical)
+install	Install	2026-12-20T10:43:14.3490736Z npm warn install-scripts
+install	Install	2026-12-20T10:43:14.3621341Z 
+install	Install	2026-12-20T10:43:14.3624927Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+install	Install	2026-12-20T10:43:14.3625742Z To address all issues, run:
+install	Install	2026-12-20T10:43:14.3641466Z   npm audit fix --force
+install	Install	2026-12-20T10:43:14.3643971Z 
+install	Install	2026-12-20T10:43:14.3644484Z Run `npm audit` for details.
+install	Install	2026-12-20T10:43:14.4010036Z 
+install	Install	2026-12-20T10:43:14.4011102Z real	0m3.820s
+install	Install	2026-12-20T10:43:14.4011828Z user	0m1.984s
+install	Install	2026-12-20T10:43:14.4012260Z sys	0m0.729s
+install	Post Restore npm cache	﻿2026-12-20T10:43:14.5071765Z Post job cleanup.
+install	Post Restore npm cache	2026-12-20T10:43:14.6017526Z (node:2086) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+install	Post Restore npm cache	2026-12-20T10:43:14.6018975Z (Use `node --trace-deprecation ...` to show where the warning was created)
+install	Post Restore npm cache	2026-12-20T10:43:14.6187680Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/REPO/REPO --files-from manifest.txt --use-compress-program zstdmt
+install	Post Restore npm cache	2026-12-20T10:43:14.8253337Z (node:2086) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+install	Post Restore npm cache	2026-12-20T10:43:15.6657511Z Sent 18307475 of 18307475 (100.0%), 20.6 MBs/sec
+install	Post Restore npm cache	2026-12-20T10:43:15.7740149Z Cache saved with key: Linux-npm-5b701293806fbcbf576a1e1a81b9ae72e3652b4c16eba21e9945f617f37e2031

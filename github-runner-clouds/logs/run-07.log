@@ -1,0 +1,10 @@
+first	2026-12-20T11:57:09.9817058Z Region: us-west-2
+first	2026-12-20T11:57:09.9817684Z Cloud: AWS
+first	2026-12-20T11:57:11.4620123Z job started 11:57:11, machine booted 2026-12-20 11:56:23
+first	2026-12-20T11:57:11.4627490Z maker: Amazon EC2
+first	2026-12-20T11:57:11.4704288Z cpu: Intel(R) Xeon(R) 6975P-C, 2 cores for this job
+second	2026-12-20T11:57:23.5701506Z Region: centralus
+second	2026-12-20T11:57:23.5702384Z Cloud: Azure
+second	2026-12-20T11:57:24.1161521Z job started 11:57:24, machine booted 2026-12-20 11:56:57
+second	2026-12-20T11:57:24.1172530Z cat: /home/runner/note.txt: No such file or directory
+second	2026-12-20T11:57:24.1176543Z the note is gone

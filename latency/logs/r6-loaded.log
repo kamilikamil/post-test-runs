@@ -1,0 +1,49 @@
+== idle 2026-12-20T11:03:07Z
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 7.844/8.986/9.860/0.401 ms
+download 3: 1 bytes in 0.033513 s
+download 2: 1 bytes in 0.033081 s
+download 4: 1 bytes in 0.042269 s
+download 1: 1 bytes in 0.048114 s
+== loaded 2026-12-20T11:03:12Z
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 8.303/9.105/11.235/0.578 ms
+== idle again 2026-12-20T11:03:16Z
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 8.394/9.681/22.522/2.978 ms
+# first attempt above used bytes=100000000, which the endpoint answers with 1 byte (cap); rerun below
+== idle 2026-12-20T11:03:30Z
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 8.666/9.147/10.875/0.437 ms
+== loaded 2026-12-20T11:03:35Z
+download 8: 99000000 bytes in 3.633839 s
+download 5: 99000000 bytes in 4.664054 s
+download 4: 99000000 bytes in 5.101243 s
+download 1: 99000000 bytes in 5.136974 s
+20 packets transmitted, 19 packets received, 5.0% packet loss
+round-trip min/avg/max/stddev = 16.680/21.152/24.853/1.782 ms
+download 2: 99000000 bytes in 5.735620 s
+download 6: 99000000 bytes in 6.093622 s
+download 7: 99000000 bytes in 6.757261 s
+download 3: 99000000 bytes in 6.935575 s
+== idle again 2026-12-20T11:03:41Z
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 8.563/9.120/10.636/0.420 ms
+# repeat 2
+== idle 2026-12-20T11:03:50Z
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 7.829/9.040/10.803/0.552 ms
+== loaded 2026-12-20T11:03:54Z
+download 4: 99000000 bytes in 3.672129 s
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 13.622/20.834/22.786/2.137 ms
+download 6: 99000000 bytes in 5.054325 s
+download 3: 99000000 bytes in 5.388101 s
+download 5: 99000000 bytes in 5.737399 s
+download 2: 99000000 bytes in 5.757032 s
+download 1: 99000000 bytes in 6.318611 s
+download 7: 99000000 bytes in 6.515217 s
+download 8: 99000000 bytes in 6.892438 s
+== idle again 2026-12-20T11:04:01Z
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 7.903/9.108/10.996/0.547 ms

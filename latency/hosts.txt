@@ -1,0 +1,5 @@
+dxb speed.cloudflare.com /__down?bytes=
+fsn1 fsn1-speed.hetzner.com /100MB.bin
+sin sin-speed.hetzner.com /100MB.bin
+ash ash-speed.hetzner.com /100MB.bin
+hil hil-speed.hetzner.com /100MB.bin

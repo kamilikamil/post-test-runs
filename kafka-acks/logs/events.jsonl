@@ -1,0 +1,378 @@
+{"t": 6.804, "wall": "2026-11-16T15:32:51Z", "src": "sys", "line": "cluster up: 1 KRaft controller + 3 brokers, apache/kafka:4.1.0; clients in kclient"}
+{"t": 6.804, "wall": "2026-11-16T15:32:51Z", "src": "version", "line": "$ kafka-topics.sh --version"}
+{"t": 7.653, "wall": "2026-11-16T15:32:52Z", "src": "version", "line": "4.1.0"}
+{"t": 7.653, "wall": "2026-11-16T15:32:52Z", "src": "phase", "line": "A"}
+{"t": 7.653, "wall": "2026-11-16T15:32:52Z", "src": "setup", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --create --topic orders --partitions 3 --replication-factor 3 --config min.insync.replicas=2"}
+{"t": 8.694, "wall": "2026-11-16T15:32:53Z", "src": "setup", "line": "Created topic orders."}
+{"t": 11.988, "wall": "2026-11-16T15:32:56Z", "src": "prefill", "line": "sent 1500 orders of other users + 1042 earlier orders of user-42 (acks=all)"}
+{"t": 12.998, "wall": "2026-11-16T15:32:57Z", "src": "phase", "line": "B"}
+{"t": 12.998, "wall": "2026-11-16T15:32:57Z", "src": "hero", "line": "$ echo \"user-42:order-1042\" | kafka-console-producer.sh --topic orders --producer-property acks=all --property parse.key=true"}
+{"t": 14.17, "wall": "2026-11-16T15:32:59Z", "src": "hero", "line": "producer returned in 1.17 s (JVM start included)"}
+{"t": 14.17, "wall": "2026-11-16T15:32:59Z", "src": "find", "line": "$ kafka-console-consumer.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --topic orders --from-beginning --timeout-ms 8000 --property print.key=true --property print.partition=true --property print.offset=true 2>/dev/null | grep \"order-1042$\""}
+{"t": 23.634, "wall": "2026-11-16T15:33:08Z", "src": "find", "line": "Partition:1\tOffset:1447\tuser-42\torder-1042"}
+{"t": 23.635, "wall": "2026-11-16T15:33:08Z", "src": "hero", "line": "hero partition 1 offset 1447"}
+{"t": 23.635, "wall": "2026-11-16T15:33:08Z", "src": "describe", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --describe --topic orders"}
+{"t": 24.721, "wall": "2026-11-16T15:33:09Z", "src": "describe", "line": "Topic: orders\tTopicId: nvogJjC1RE2VtrKi2_B9jQ\tPartitionCount: 3\tReplicationFactor: 3\tConfigs: min.insync.replicas=2"}
+{"t": 24.721, "wall": "2026-11-16T15:33:09Z", "src": "describe", "line": "\tTopic: orders\tPartition: 0\tLeader: 1\tReplicas: 1,2,3\tIsr: 1,2,3\tElr: \tLastKnownElr: "}
+{"t": 24.721, "wall": "2026-11-16T15:33:09Z", "src": "describe", "line": "\tTopic: orders\tPartition: 1\tLeader: 2\tReplicas: 2,3,1\tIsr: 2,3,1\tElr: \tLastKnownElr: "}
+{"t": 24.722, "wall": "2026-11-16T15:33:09Z", "src": "describe", "line": "\tTopic: orders\tPartition: 2\tLeader: 3\tReplicas: 3,1,2\tIsr: 3,1,2\tElr: \tLastKnownElr: "}
+{"t": 24.722, "wall": "2026-11-16T15:33:09Z", "src": "hero", "line": "leader of orders-1: broker 2"}
+{"t": 24.994, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "$ ls -la /tmp/kafka-logs/orders-1/"}
+{"t": 25.04, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "total 60"}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "drwxr-xr-x  2 appuser appuser     4096 Nov 16 15:32 ."}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "drwxr-xr-x 56 appuser appuser     4096 Nov 16 15:33 .."}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "-rw-r--r--  1 appuser appuser 10485760 Nov 16 15:32 00000000000000000000.index"}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "-rw-r--r--  1 appuser appuser    35199 Nov 16 15:32 00000000000000000000.log"}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "-rw-r--r--  1 appuser appuser 10485756 Nov 16 15:32 00000000000000000000.timeindex"}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "-rw-r--r--  1 appuser appuser        8 Nov 16 15:32 leader-epoch-checkpoint"}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "segfiles", "line": "-rw-r--r--  1 appuser appuser       43 Nov 16 15:32 partition.metadata"}
+{"t": 25.041, "wall": "2026-11-16T15:33:09Z", "src": "dump", "line": "$ kafka-dump-log.sh --files /tmp/kafka-logs/orders-1/00000000000000000000.log --print-data-log | grep -E \"offset: 1447 \""}
+{"t": 25.989, "wall": "2026-11-16T15:33:10Z", "src": "dump", "line": "| offset: 1447 CreateTime: 1794843178500 keySize: 7 valueSize: 10 sequence: 0 headerKeys: [] key: user-42 payload: order-1042"}
+{"t": 25.99, "wall": "2026-11-16T15:33:10Z", "src": "dumpb", "line": "$ kafka-dump-log.sh --files /tmp/kafka-logs/orders-1/00000000000000000000.log | tail -2"}
+{"t": 26.919, "wall": "2026-11-16T15:33:11Z", "src": "dumpb", "line": "baseOffset: 1350 lastOffset: 1446 count: 97 baseSequence: 1350 lastSequence: 1446 producerId: 1000 producerEpoch: 0 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 32747 CreateTime: 1794843176214 size: 2367 magic: 2 compresscodec: none crc: 1418222783 isvalid: true"}
+{"t": 26.919, "wall": "2026-11-16T15:33:11Z", "src": "dumpb", "line": "baseOffset: 1447 lastOffset: 1447 count: 1 baseSequence: 0 lastSequence: 0 producerId: 2000 producerEpoch: 0 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 35114 CreateTime: 1794843178500 size: 85 magic: 2 compresscodec: none crc: 905729121 isvalid: true"}
+{"t": 27.169, "wall": "2026-11-16T15:33:12Z", "src": "follower", "line": "$ kafka-dump-log.sh --files /tmp/kafka-logs/orders-1/00000000000000000000.log --print-data-log | grep -E \"offset: 1447 \""}
+{"t": 28.105, "wall": "2026-11-16T15:33:12Z", "src": "follower", "line": "| offset: 1447 CreateTime: 1794843178500 keySize: 7 valueSize: 10 sequence: 0 headerKeys: [] key: user-42 payload: order-1042"}
+{"t": 28.365, "wall": "2026-11-16T15:33:13Z", "src": "follower", "line": "$ kafka-dump-log.sh --files /tmp/kafka-logs/orders-1/00000000000000000000.log --print-data-log | grep -E \"offset: 1447 \""}
+{"t": 29.29, "wall": "2026-11-16T15:33:14Z", "src": "follower", "line": "| offset: 1447 CreateTime: 1794843178500 keySize: 7 valueSize: 10 sequence: 0 headerKeys: [] key: user-42 payload: order-1042"}
+{"t": 29.29, "wall": "2026-11-16T15:33:14Z", "src": "logdirs", "line": "$ kafka-log-dirs.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --describe --topic-list orders"}
+{"t": 30.287, "wall": "2026-11-16T15:33:15Z", "src": "logdirs", "line": "Querying brokers for log directories information"}
+{"t": 30.288, "wall": "2026-11-16T15:33:15Z", "src": "logdirs", "line": "Received log directory information from brokers 1,2,3"}
+{"t": 30.288, "wall": "2026-11-16T15:33:15Z", "src": "logdirs", "line": "{\"brokers\":[{\"broker\":1,\"logDirs\":[{\"partitions\":[{\"partition\":\"orders-0\",\"size\":13624,\"offsetLag\":0,\"isFuture\":false},{\"partition\":\"orders-1\",\"size\":35199,\"offsetLag\":0,\"isFuture\":false},{\"partition\":\"orders-2\",\"size\":13927,\"offsetLag\":0,\"isFuture\":false}],\"error\":null,\"logDir\":\"/tmp/kafka-logs\"}]},{\"broker\":2,\"logDirs\":[{\"partitions\":[{\"partition\":\"orders-0\",\"size\":13624,\"offsetLag\":0,\"isFuture\":false},{\"partition\":\"orders-1\",\"size\":35199,\"offsetLag\":0,\"isFuture\":false},{\"partition\":\"orders-2\",\"size\":13927,\"offsetLag\":0,\"isFuture\":false}],\"error\":null,\"logDir\":\"/tmp/kafka-logs\"}]},{\"broker\":3,\"logDirs\":[{\"partitions\":[{\"partition\":\"orders-0\",\"size\":13624,\"offsetLag\":0,\"isFuture\":false},{\"partition\":\"orders-1\",\"size\":35199,\"offsetLag\":0,\"isFuture\":false},{\"partition\":\"orders-2\",\"size\":13927,\"offsetLag\":0,\"isFuture\":false}],\"error\":null,\"logDir\":\"/tmp/kafka-logs\"}]}],\"version\":1}"}
+{"t": 30.288, "wall": "2026-11-16T15:33:15Z", "src": "endoffsets", "line": "$ kafka-get-offsets.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --topic orders"}
+{"t": 31.329, "wall": "2026-11-16T15:33:16Z", "src": "endoffsets", "line": "orders:0:540"}
+{"t": 31.329, "wall": "2026-11-16T15:33:16Z", "src": "endoffsets", "line": "orders:1:1448"}
+{"t": 31.329, "wall": "2026-11-16T15:33:16Z", "src": "endoffsets", "line": "orders:2:555"}
+{"t": 31.329, "wall": "2026-11-16T15:33:16Z", "src": "phase", "line": "C"}
+{"t": 31.329, "wall": "2026-11-16T15:33:16Z", "src": "billing", "line": "$ kafka-console-consumer.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --topic orders --group billing --from-beginning --max-messages 2543 --timeout-ms 15000 >/dev/null 2>&1; echo consumed"}
+{"t": 32.953, "wall": "2026-11-16T15:33:17Z", "src": "billing", "line": "consumed"}
+{"t": 32.954, "wall": "2026-11-16T15:33:17Z", "src": "group", "line": "$ kafka-consumer-groups.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --describe --group billing"}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "group", "line": ""}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "group", "line": "GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID"}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "group", "line": "billing         orders          0          540             540             0               -               -               -"}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "group", "line": "billing         orders          1          1448            1448            0               -               -               -"}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "group", "line": "billing         orders          2          555             555             0               -               -               -"}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "group", "line": ""}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "group", "line": "Consumer group 'billing' has no active members."}
+{"t": 34.107, "wall": "2026-11-16T15:33:18Z", "src": "commitlog", "line": "$ kafka-console-consumer.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --topic __consumer_offsets --from-beginning --timeout-ms 6000 --formatter org.apache.kafka.tools.consumer.OffsetsMessageFormatter 2>/dev/null | grep \"billing,orders,1\" | tail -2"}
+{"t": 41.283, "wall": "2026-11-16T15:33:26Z", "src": "cfgdefaults", "line": "$ kafka-configs.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --describe --entity-type topics --entity-name orders --all | grep -E \"min.insync|segment.bytes|retention.ms|unclean\""}
+{"t": 42.386, "wall": "2026-11-16T15:33:27Z", "src": "cfgdefaults", "line": "  delete.retention.ms=86400000 sensitive=false synonyms={DEFAULT_CONFIG:log.cleaner.delete.retention.ms=86400000}"}
+{"t": 42.387, "wall": "2026-11-16T15:33:27Z", "src": "cfgdefaults", "line": "  local.retention.ms=-2 sensitive=false synonyms={DEFAULT_CONFIG:log.local.retention.ms=-2}"}
+{"t": 42.387, "wall": "2026-11-16T15:33:27Z", "src": "cfgdefaults", "line": "  min.insync.replicas=2 sensitive=false synonyms={DYNAMIC_TOPIC_CONFIG:min.insync.replicas=2, DYNAMIC_DEFAULT_BROKER_CONFIG:min.insync.replicas=1, DEFAULT_CONFIG:min.insync.replicas=1}"}
+{"t": 42.387, "wall": "2026-11-16T15:33:27Z", "src": "cfgdefaults", "line": "  retention.ms=604800000 sensitive=false synonyms={}"}
+{"t": 42.387, "wall": "2026-11-16T15:33:27Z", "src": "cfgdefaults", "line": "  segment.bytes=1073741824 sensitive=false synonyms={DEFAULT_CONFIG:log.segment.bytes=1073741824}"}
+{"t": 42.387, "wall": "2026-11-16T15:33:27Z", "src": "cfgdefaults", "line": "  unclean.leader.election.enable=false sensitive=false synonyms={DEFAULT_CONFIG:unclean.leader.election.enable=false}"}
+{"t": 42.387, "wall": "2026-11-16T15:33:27Z", "src": "phase", "line": "D"}
+{"t": 42.387, "wall": "2026-11-16T15:33:27Z", "src": "kill", "line": "$ docker kill kafka-2"}
+{"t": 42.541, "wall": "2026-11-16T15:33:27Z", "src": "kill", "line": "kafka-2"}
+{"t": 52.27, "wall": "2026-11-16T15:33:37Z", "src": "failover", "line": "new leader of orders-1: broker 3 after 9.7 s"}
+{"t": 52.27, "wall": "2026-11-16T15:33:37Z", "src": "describe", "line": "\tTopic: orders\tPartition: 1\tLeader: 3\tReplicas: 2,3,1\tIsr: 3,1\tElr: \tLastKnownElr: "}
+{"t": 52.27, "wall": "2026-11-16T15:33:37Z", "src": "next", "line": "$ echo \"user-42:order-1043\" | kafka-console-producer.sh --bootstrap-server kafka-1:9092,kafka-3:9092 --topic orders --producer-property acks=all --property parse.key=true --property key.separator=: 2>&1 | grep -v WARN; echo sent"}
+{"t": 53.328, "wall": "2026-11-16T15:33:38Z", "src": "next", "line": "sent"}
+{"t": 53.329, "wall": "2026-11-16T15:33:38Z", "src": "resume", "line": "$ kafka-console-consumer.sh --bootstrap-server kafka-1:9092,kafka-3:9092 --topic orders --group billing --max-messages 1 --timeout-ms 20000 --property print.key=true --property print.partition=true --property print.offset=true 2>/dev/null"}
+{"t": 54.955, "wall": "2026-11-16T15:33:39Z", "src": "resume", "line": "Partition:1\tOffset:1448\tuser-42\torder-1043"}
+{"t": 55.14, "wall": "2026-11-16T15:33:39Z", "src": "dumpnew", "line": "$ kafka-dump-log.sh --files /tmp/kafka-logs/orders-1/00000000000000000000.log | tail -3"}
+{"t": 56.075, "wall": "2026-11-16T15:33:40Z", "src": "dumpnew", "line": "baseOffset: 1350 lastOffset: 1446 count: 97 baseSequence: 1350 lastSequence: 1446 producerId: 1000 producerEpoch: 0 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 32747 CreateTime: 1794843176214 size: 2367 magic: 2 compresscodec: none crc: 1418222783 isvalid: true"}
+{"t": 56.076, "wall": "2026-11-16T15:33:40Z", "src": "dumpnew", "line": "baseOffset: 1447 lastOffset: 1447 count: 1 baseSequence: 0 lastSequence: 0 producerId: 2000 producerEpoch: 0 partitionLeaderEpoch: 0 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 35114 CreateTime: 1794843178500 size: 85 magic: 2 compresscodec: none crc: 905729121 isvalid: true"}
+{"t": 56.076, "wall": "2026-11-16T15:33:40Z", "src": "dumpnew", "line": "baseOffset: 1448 lastOffset: 1448 count: 1 baseSequence: 0 lastSequence: 0 producerId: 0 producerEpoch: 0 partitionLeaderEpoch: 1 isTransactional: false isControl: false deleteHorizonMs: OptionalLong.empty position: 35199 CreateTime: 1794843217746 size: 85 magic: 2 compresscodec: none crc: 442857211 isvalid: true"}
+{"t": 56.076, "wall": "2026-11-16T15:33:40Z", "src": "group2", "line": "$ kafka-consumer-groups.sh --bootstrap-server kafka-1:9092,kafka-3:9092 --describe --group billing"}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "group2", "line": ""}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "group2", "line": "GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID"}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "group2", "line": "billing         orders          0          540             540             0               -               -               -"}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "group2", "line": "billing         orders          1          1449            1449            0               -               -               -"}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "group2", "line": "billing         orders          2          555             555             0               -               -               -"}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "group2", "line": ""}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "group2", "line": "Consumer group 'billing' has no active members."}
+{"t": 57.254, "wall": "2026-11-16T15:33:42Z", "src": "restart", "line": "$ docker start kafka-2"}
+{"t": 57.336, "wall": "2026-11-16T15:33:42Z", "src": "restart", "line": "kafka-2"}
+{"t": 60.316, "wall": "2026-11-16T15:33:45Z", "src": "phase", "line": "E1"}
+{"t": 60.316, "wall": "2026-11-16T15:33:45Z", "src": "setup", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --create --topic fast --replica-assignment 3:1:2 "}
+{"t": 61.372, "wall": "2026-11-16T15:33:46Z", "src": "setup", "line": "Created topic fast."}
+{"t": 62.396, "wall": "2026-11-16T15:33:47Z", "src": "describe", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --describe --topic fast"}
+{"t": 63.429, "wall": "2026-11-16T15:33:48Z", "src": "describe", "line": "Topic: fast\tTopicId: yLV9MvigQDCI9K8ZEu0_gA\tPartitionCount: 1\tReplicationFactor: 3\tConfigs: min.insync.replicas=1"}
+{"t": 63.429, "wall": "2026-11-16T15:33:48Z", "src": "describe", "line": "\tTopic: fast\tPartition: 0\tLeader: 3\tReplicas: 3,1,2\tIsr: 3,1,2\tElr: \tLastKnownElr: "}
+{"t": 63.433, "wall": "2026-11-16T15:33:48Z", "src": "prod", "line": "$ kafka-verifiable-producer.sh --topic fast --throughput 4 --max-messages 60 --acks 1"}
+{"t": 63.957, "wall": "2026-11-16T15:33:48Z", "src": "prod", "line": "{\"timestamp\":1794843228797,\"name\":\"startup_complete\"}"}
+{"t": 64.087, "wall": "2026-11-16T15:33:48Z", "src": "prod", "line": "{\"timestamp\":1794843228943,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"0\",\"offset\":0,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 64.087, "wall": "2026-11-16T15:33:48Z", "src": "prod", "line": "{\"timestamp\":1794843228945,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"1\",\"offset\":1,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 64.335, "wall": "2026-11-16T15:33:49Z", "src": "prod", "line": "{\"timestamp\":1794843229191,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"2\",\"offset\":2,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 64.593, "wall": "2026-11-16T15:33:49Z", "src": "prod", "line": "{\"timestamp\":1794843229446,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"3\",\"offset\":3,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 64.843, "wall": "2026-11-16T15:33:49Z", "src": "prod", "line": "{\"timestamp\":1794843229699,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"4\",\"offset\":4,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 65.098, "wall": "2026-11-16T15:33:49Z", "src": "prod", "line": "{\"timestamp\":1794843229953,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"5\",\"offset\":5,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 65.348, "wall": "2026-11-16T15:33:50Z", "src": "prod", "line": "{\"timestamp\":1794843230203,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"6\",\"offset\":6,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 65.607, "wall": "2026-11-16T15:33:50Z", "src": "prod", "line": "{\"timestamp\":1794843230460,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"7\",\"offset\":7,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 65.862, "wall": "2026-11-16T15:33:50Z", "src": "prod", "line": "{\"timestamp\":1794843230715,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"8\",\"offset\":8,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 66.111, "wall": "2026-11-16T15:33:50Z", "src": "prod", "line": "{\"timestamp\":1794843230966,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"9\",\"offset\":9,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 66.37, "wall": "2026-11-16T15:33:51Z", "src": "prod", "line": "{\"timestamp\":1794843231226,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"10\",\"offset\":10,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 66.629, "wall": "2026-11-16T15:33:51Z", "src": "prod", "line": "{\"timestamp\":1794843231477,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"11\",\"offset\":11,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 66.876, "wall": "2026-11-16T15:33:51Z", "src": "prod", "line": "{\"timestamp\":1794843231733,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"12\",\"offset\":12,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 67.128, "wall": "2026-11-16T15:33:51Z", "src": "prod", "line": "{\"timestamp\":1794843231984,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"13\",\"offset\":13,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 67.379, "wall": "2026-11-16T15:33:52Z", "src": "prod", "line": "{\"timestamp\":1794843232236,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"14\",\"offset\":14,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 67.641, "wall": "2026-11-16T15:33:52Z", "src": "prod", "line": "{\"timestamp\":1794843232491,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"15\",\"offset\":15,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 67.89, "wall": "2026-11-16T15:33:52Z", "src": "prod", "line": "{\"timestamp\":1794843232746,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"16\",\"offset\":16,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 68.144, "wall": "2026-11-16T15:33:53Z", "src": "prod", "line": "{\"timestamp\":1794843232997,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"17\",\"offset\":17,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 68.392, "wall": "2026-11-16T15:33:53Z", "src": "prod", "line": "{\"timestamp\":1794843233249,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"18\",\"offset\":18,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 68.441, "wall": "2026-11-16T15:33:53Z", "src": "pause", "line": "$ docker pause kafka-1 kafka-2"}
+{"t": 68.496, "wall": "2026-11-16T15:33:53Z", "src": "pause", "line": "kafka-1"}
+{"t": 68.496, "wall": "2026-11-16T15:33:53Z", "src": "pause", "line": "kafka-2"}
+{"t": 68.646, "wall": "2026-11-16T15:33:53Z", "src": "prod", "line": "{\"timestamp\":1794843233503,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"19\",\"offset\":19,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 68.9, "wall": "2026-11-16T15:33:53Z", "src": "prod", "line": "{\"timestamp\":1794843233756,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"20\",\"offset\":20,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 69.159, "wall": "2026-11-16T15:33:54Z", "src": "prod", "line": "{\"timestamp\":1794843234015,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"21\",\"offset\":21,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 69.406, "wall": "2026-11-16T15:33:54Z", "src": "prod", "line": "{\"timestamp\":1794843234263,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"22\",\"offset\":22,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 69.674, "wall": "2026-11-16T15:33:54Z", "src": "prod", "line": "{\"timestamp\":1794843234530,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"23\",\"offset\":23,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 69.92, "wall": "2026-11-16T15:33:54Z", "src": "prod", "line": "{\"timestamp\":1794843234777,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"24\",\"offset\":24,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 70.106, "wall": "2026-11-16T15:33:54Z", "src": "kill", "line": "$ docker kill kafka-3"}
+{"t": 70.199, "wall": "2026-11-16T15:33:55Z", "src": "prod", "line": "{\"timestamp\":1794843235056,\"name\":\"producer_send_error\",\"topic\":\"fast\",\"key\":null,\"value\":\"25\",\"exception\":\"class org.apache.kafka.common.errors.NetworkException\",\"message\":\"Disconnected from node 3\"}"}
+{"t": 70.27, "wall": "2026-11-16T15:33:55Z", "src": "kill", "line": "kafka-3"}
+{"t": 70.575, "wall": "2026-11-16T15:33:55Z", "src": "unpause", "line": "$ docker unpause kafka-1 kafka-2"}
+{"t": 70.635, "wall": "2026-11-16T15:33:55Z", "src": "unpause", "line": "kafka-1"}
+{"t": 70.635, "wall": "2026-11-16T15:33:55Z", "src": "unpause", "line": "kafka-2"}
+{"t": 79.347, "wall": "2026-11-16T15:34:04Z", "src": "failover", "line": "fast: new leader after 8.7 s"}
+{"t": 79.347, "wall": "2026-11-16T15:34:04Z", "src": "describe", "line": "\tTopic: fast\tPartition: 0\tLeader: 1\tReplicas: 3,1,2\tIsr: 1,2\tElr: \tLastKnownElr: "}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253989,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"26\",\"offset\":20,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253989,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"27\",\"offset\":21,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253989,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"28\",\"offset\":22,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"29\",\"offset\":23,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"30\",\"offset\":24,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"31\",\"offset\":25,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"32\",\"offset\":26,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"33\",\"offset\":27,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"34\",\"offset\":28,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.133, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"35\",\"offset\":29,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"36\",\"offset\":30,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"37\",\"offset\":31,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"38\",\"offset\":32,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"39\",\"offset\":33,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"40\",\"offset\":34,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"41\",\"offset\":35,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253990,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"42\",\"offset\":36,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253991,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"43\",\"offset\":37,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253991,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"44\",\"offset\":38,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.134, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253991,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"45\",\"offset\":39,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253991,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"46\",\"offset\":40,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253991,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"47\",\"offset\":41,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253991,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"48\",\"offset\":42,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253991,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"49\",\"offset\":43,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"50\",\"offset\":44,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"51\",\"offset\":45,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"52\",\"offset\":46,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"53\",\"offset\":47,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"54\",\"offset\":48,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"55\",\"offset\":49,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"56\",\"offset\":50,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"57\",\"offset\":51,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"58\",\"offset\":52,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.135, "wall": "2026-11-16T15:34:13Z", "src": "prod", "line": "{\"timestamp\":1794843253992,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"59\",\"offset\":53,\"partition\":0,\"topic\":\"fast\"}"}
+{"t": 89.142, "wall": "2026-11-16T15:34:14Z", "src": "prod", "line": "{\"timestamp\":1794843253998,\"name\":\"shutdown_complete\"}"}
+{"t": 89.144, "wall": "2026-11-16T15:34:14Z", "src": "prod", "line": "{\"timestamp\":1794843253999,\"name\":\"tool_data\",\"sent\":60,\"acked\":59,\"target_throughput\":4,\"avg_throughput\":2.341084040949131}"}
+{"t": 91.606, "wall": "2026-11-16T15:34:16Z", "src": "readback", "line": "$ kafka-console-consumer.sh --bootstrap-server kafka-1:9092,kafka-2:9092 --topic fast --from-beginning --property print.offset=true --timeout-ms 8000 2>/dev/null"}
+{"t": 100.824, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:0\t0"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:1\t1"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:2\t2"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:3\t3"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:4\t4"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:5\t5"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:6\t6"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:7\t7"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:8\t8"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:9\t9"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:10\t10"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:11\t11"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:12\t12"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:13\t13"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:14\t14"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:15\t15"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:16\t16"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:17\t17"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:18\t18"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:19\t19"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:20\t26"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:21\t27"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:22\t28"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:23\t29"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:24\t30"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:25\t31"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:26\t32"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:27\t33"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:28\t34"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:29\t35"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:30\t36"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:31\t37"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:32\t38"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:33\t39"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:34\t40"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:35\t41"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:36\t42"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:37\t43"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:38\t44"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:39\t45"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:40\t46"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:41\t47"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:42\t48"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:43\t49"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:44\t50"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:45\t51"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:46\t52"}
+{"t": 100.825, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:47\t53"}
+{"t": 100.826, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:48\t54"}
+{"t": 100.826, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:49\t55"}
+{"t": 100.826, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:50\t56"}
+{"t": 100.826, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:51\t57"}
+{"t": 100.826, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:52\t58"}
+{"t": 100.826, "wall": "2026-11-16T15:34:25Z", "src": "readback", "line": "Offset:53\t59"}
+{"t": 100.826, "wall": "2026-11-16T15:34:25Z", "src": "restart", "line": "$ docker start kafka-3"}
+{"t": 100.925, "wall": "2026-11-16T15:34:25Z", "src": "restart", "line": "kafka-3"}
+{"t": 103.911, "wall": "2026-11-16T15:34:28Z", "src": "phase", "line": "E2"}
+{"t": 103.911, "wall": "2026-11-16T15:34:28Z", "src": "setup", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --create --topic safe --replica-assignment 3:1:2 --config min.insync.replicas=2"}
+{"t": 104.961, "wall": "2026-11-16T15:34:29Z", "src": "setup", "line": "Created topic safe."}
+{"t": 105.99, "wall": "2026-11-16T15:34:30Z", "src": "describe", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --describe --topic safe"}
+{"t": 107.023, "wall": "2026-11-16T15:34:31Z", "src": "describe", "line": "Topic: safe\tTopicId: FiM-f-ggQLSowvb3ALFMvA\tPartitionCount: 1\tReplicationFactor: 3\tConfigs: min.insync.replicas=2"}
+{"t": 107.023, "wall": "2026-11-16T15:34:31Z", "src": "describe", "line": "\tTopic: safe\tPartition: 0\tLeader: 3\tReplicas: 3,1,2\tIsr: 3,1,2\tElr: \tLastKnownElr: "}
+{"t": 107.027, "wall": "2026-11-16T15:34:31Z", "src": "prod", "line": "$ kafka-verifiable-producer.sh --topic safe --throughput 4 --max-messages 60 --acks -1"}
+{"t": 107.539, "wall": "2026-11-16T15:34:32Z", "src": "prod", "line": "{\"timestamp\":1794843272382,\"name\":\"startup_complete\"}"}
+{"t": 107.672, "wall": "2026-11-16T15:34:32Z", "src": "prod", "line": "{\"timestamp\":1794843272528,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"0\",\"offset\":0,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 107.672, "wall": "2026-11-16T15:34:32Z", "src": "prod", "line": "{\"timestamp\":1794843272530,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"1\",\"offset\":1,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 107.911, "wall": "2026-11-16T15:34:32Z", "src": "prod", "line": "{\"timestamp\":1794843272769,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"2\",\"offset\":2,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 108.18, "wall": "2026-11-16T15:34:33Z", "src": "prod", "line": "{\"timestamp\":1794843273038,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"3\",\"offset\":3,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 108.432, "wall": "2026-11-16T15:34:33Z", "src": "prod", "line": "{\"timestamp\":1794843273290,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"4\",\"offset\":4,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 108.682, "wall": "2026-11-16T15:34:33Z", "src": "prod", "line": "{\"timestamp\":1794843273539,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"5\",\"offset\":5,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 108.94, "wall": "2026-11-16T15:34:33Z", "src": "prod", "line": "{\"timestamp\":1794843273797,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"6\",\"offset\":6,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 109.202, "wall": "2026-11-16T15:34:34Z", "src": "prod", "line": "{\"timestamp\":1794843274059,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"7\",\"offset\":7,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 109.456, "wall": "2026-11-16T15:34:34Z", "src": "prod", "line": "{\"timestamp\":1794843274313,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"8\",\"offset\":8,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 109.705, "wall": "2026-11-16T15:34:34Z", "src": "prod", "line": "{\"timestamp\":1794843274563,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"9\",\"offset\":9,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 109.969, "wall": "2026-11-16T15:34:34Z", "src": "prod", "line": "{\"timestamp\":1794843274827,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"10\",\"offset\":10,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 110.229, "wall": "2026-11-16T15:34:35Z", "src": "prod", "line": "{\"timestamp\":1794843275086,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"11\",\"offset\":11,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 110.473, "wall": "2026-11-16T15:34:35Z", "src": "prod", "line": "{\"timestamp\":1794843275331,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"12\",\"offset\":12,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 110.727, "wall": "2026-11-16T15:34:35Z", "src": "prod", "line": "{\"timestamp\":1794843275584,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"13\",\"offset\":13,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 110.992, "wall": "2026-11-16T15:34:35Z", "src": "prod", "line": "{\"timestamp\":1794843275850,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"14\",\"offset\":14,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 111.249, "wall": "2026-11-16T15:34:36Z", "src": "prod", "line": "{\"timestamp\":1794843276106,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"15\",\"offset\":15,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 111.501, "wall": "2026-11-16T15:34:36Z", "src": "prod", "line": "{\"timestamp\":1794843276358,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"16\",\"offset\":16,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 111.752, "wall": "2026-11-16T15:34:36Z", "src": "prod", "line": "{\"timestamp\":1794843276609,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"17\",\"offset\":17,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 112.007, "wall": "2026-11-16T15:34:36Z", "src": "prod", "line": "{\"timestamp\":1794843276864,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"18\",\"offset\":18,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 112.035, "wall": "2026-11-16T15:34:36Z", "src": "pause", "line": "$ docker pause kafka-1 kafka-2"}
+{"t": 112.105, "wall": "2026-11-16T15:34:36Z", "src": "pause", "line": "kafka-1"}
+{"t": 112.105, "wall": "2026-11-16T15:34:36Z", "src": "pause", "line": "kafka-2"}
+{"t": 113.708, "wall": "2026-11-16T15:34:38Z", "src": "kill", "line": "$ docker kill kafka-3"}
+{"t": 113.758, "wall": "2026-11-16T15:34:38Z", "src": "prod", "line": "{\"timestamp\":1794843278614,\"name\":\"producer_send_error\",\"topic\":\"safe\",\"key\":null,\"value\":\"19\",\"exception\":\"class org.apache.kafka.common.errors.NetworkException\",\"message\":\"Disconnected from node 3\"}"}
+{"t": 113.764, "wall": "2026-11-16T15:34:38Z", "src": "prod", "line": "{\"timestamp\":1794843278621,\"name\":\"producer_send_error\",\"topic\":\"safe\",\"key\":null,\"value\":\"20\",\"exception\":\"class org.apache.kafka.common.errors.NetworkException\",\"message\":\"Disconnected from node 3\"}"}
+{"t": 113.764, "wall": "2026-11-16T15:34:38Z", "src": "prod", "line": "{\"timestamp\":1794843278622,\"name\":\"producer_send_error\",\"topic\":\"safe\",\"key\":null,\"value\":\"21\",\"exception\":\"class org.apache.kafka.common.errors.NetworkException\",\"message\":\"Disconnected from node 3\"}"}
+{"t": 113.764, "wall": "2026-11-16T15:34:38Z", "src": "prod", "line": "{\"timestamp\":1794843278622,\"name\":\"producer_send_error\",\"topic\":\"safe\",\"key\":null,\"value\":\"22\",\"exception\":\"class org.apache.kafka.common.errors.NetworkException\",\"message\":\"Disconnected from node 3\"}"}
+{"t": 113.764, "wall": "2026-11-16T15:34:38Z", "src": "prod", "line": "{\"timestamp\":1794843278622,\"name\":\"producer_send_error\",\"topic\":\"safe\",\"key\":null,\"value\":\"23\",\"exception\":\"class org.apache.kafka.common.errors.NetworkException\",\"message\":\"Disconnected from node 3\"}"}
+{"t": 113.843, "wall": "2026-11-16T15:34:38Z", "src": "kill", "line": "kafka-3"}
+{"t": 114.153, "wall": "2026-11-16T15:34:39Z", "src": "unpause", "line": "$ docker unpause kafka-1 kafka-2"}
+{"t": 114.224, "wall": "2026-11-16T15:34:39Z", "src": "unpause", "line": "kafka-1"}
+{"t": 114.224, "wall": "2026-11-16T15:34:39Z", "src": "unpause", "line": "kafka-2"}
+{"t": 123.112, "wall": "2026-11-16T15:34:47Z", "src": "failover", "line": "safe: new leader after 8.9 s"}
+{"t": 123.112, "wall": "2026-11-16T15:34:47Z", "src": "describe", "line": "\tTopic: safe\tPartition: 0\tLeader: 1\tReplicas: 3,1,2\tIsr: 1,2\tElr: \tLastKnownElr: "}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296416,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"24\",\"offset\":20,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296416,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"25\",\"offset\":21,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296416,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"26\",\"offset\":22,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296416,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"27\",\"offset\":23,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"28\",\"offset\":24,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"29\",\"offset\":25,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"30\",\"offset\":26,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"31\",\"offset\":27,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.559, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"32\",\"offset\":28,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"33\",\"offset\":29,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"34\",\"offset\":30,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"35\",\"offset\":31,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"36\",\"offset\":32,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"37\",\"offset\":33,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"38\",\"offset\":34,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"39\",\"offset\":35,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296417,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"40\",\"offset\":36,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"41\",\"offset\":37,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"42\",\"offset\":38,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"43\",\"offset\":39,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"44\",\"offset\":40,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"45\",\"offset\":41,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"46\",\"offset\":42,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"47\",\"offset\":43,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"48\",\"offset\":44,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.56, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"49\",\"offset\":45,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"50\",\"offset\":46,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"51\",\"offset\":47,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296418,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"52\",\"offset\":48,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296419,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"53\",\"offset\":49,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296419,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"54\",\"offset\":50,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296419,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"55\",\"offset\":51,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296419,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"56\",\"offset\":52,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296419,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"57\",\"offset\":53,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296419,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"58\",\"offset\":54,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.561, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296419,\"name\":\"producer_send_success\",\"key\":null,\"value\":\"59\",\"offset\":55,\"partition\":0,\"topic\":\"safe\"}"}
+{"t": 131.568, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296425,\"name\":\"shutdown_complete\"}"}
+{"t": 131.57, "wall": "2026-11-16T15:34:56Z", "src": "prod", "line": "{\"timestamp\":1794843296426,\"name\":\"tool_data\",\"sent\":60,\"acked\":55,\"target_throughput\":4,\"avg_throughput\":2.2874729662285813}"}
+{"t": 134.021, "wall": "2026-11-16T15:34:58Z", "src": "readback", "line": "$ kafka-console-consumer.sh --bootstrap-server kafka-1:9092,kafka-2:9092 --topic safe --from-beginning --property print.offset=true --timeout-ms 8000 2>/dev/null"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:0\t0"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:1\t1"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:2\t2"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:3\t3"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:4\t4"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:5\t5"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:6\t6"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:7\t7"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:8\t8"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:9\t9"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:10\t10"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:11\t11"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:12\t12"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:13\t13"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:14\t14"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:15\t15"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:16\t16"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:17\t17"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:18\t18"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:19\t19"}
+{"t": 143.206, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:20\t24"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:21\t25"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:22\t26"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:23\t27"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:24\t28"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:25\t29"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:26\t30"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:27\t31"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:28\t32"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:29\t33"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:30\t34"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:31\t35"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:32\t36"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:33\t37"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:34\t38"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:35\t39"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:36\t40"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:37\t41"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:38\t42"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:39\t43"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:40\t44"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:41\t45"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:42\t46"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:43\t47"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:44\t48"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:45\t49"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:46\t50"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:47\t51"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:48\t52"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:49\t53"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:50\t54"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:51\t55"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:52\t56"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:53\t57"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:54\t58"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "readback", "line": "Offset:55\t59"}
+{"t": 143.207, "wall": "2026-11-16T15:35:08Z", "src": "restart", "line": "$ docker start kafka-3"}
+{"t": 143.31, "wall": "2026-11-16T15:35:08Z", "src": "restart", "line": "kafka-3"}
+{"t": 146.296, "wall": "2026-11-16T15:35:11Z", "src": "phase", "line": "F"}
+{"t": 147.334, "wall": "2026-11-16T15:35:12Z", "src": "perfsetup", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --create --topic perf --partitions 3 --replication-factor 3 --config min.insync.replicas=2"}
+{"t": 148.377, "wall": "2026-11-16T15:35:13Z", "src": "perfsetup", "line": "Created topic perf."}
+{"t": 151.378, "wall": "2026-11-16T15:35:16Z", "src": "perf", "line": "$ kafka-producer-perf-test.sh --topic perf --num-records 500000 --record-size 200 --throughput -1 --producer-props bootstrap.servers=kafka-1:9092,kafka-2:9092,kafka-3:9092 acks=all 2>&1 | tail -1"}
+{"t": 154.503, "wall": "2026-11-16T15:35:19Z", "src": "perf", "line": "500000 records sent, 229042.6 records/sec (43.69 MB/sec), 485.86 ms avg latency, 748.00 ms max latency, 487 ms 50th, 693 ms 95th, 731 ms 99th, 746 ms 99.9th."}
+{"t": 154.503, "wall": "2026-11-16T15:35:19Z", "src": "perf1", "line": "$ kafka-producer-perf-test.sh --topic perf --num-records 500000 --record-size 200 --throughput -1 --producer-props bootstrap.servers=kafka-1:9092,kafka-2:9092,kafka-3:9092 acks=1 2>&1 | tail -1"}
+{"t": 156.324, "wall": "2026-11-16T15:35:21Z", "src": "perf1", "line": "500000 records sent, 564334.1 records/sec (107.64 MB/sec), 123.91 ms avg latency, 212.00 ms max latency, 109 ms 50th, 205 ms 95th, 210 ms 99th, 212 ms 99.9th."}
+{"t": 156.324, "wall": "2026-11-16T15:35:21Z", "src": "e2esetup", "line": "$ kafka-topics.sh --bootstrap-server kafka-1:9092,kafka-2:9092,kafka-3:9092 --create --topic lat --partitions 1 --replication-factor 3 --config min.insync.replicas=2"}
+{"t": 157.355, "wall": "2026-11-16T15:35:22Z", "src": "e2esetup", "line": "Created topic lat."}
+{"t": 160.359, "wall": "2026-11-16T15:35:25Z", "src": "e2e", "line": "$ kafka-e2e-latency.sh kafka-1:9092,kafka-2:9092,kafka-3:9092 lat 2000 all 200 2>&1 | grep -v WARN | tail -4"}
+{"t": 163.002, "wall": "2026-11-16T15:35:27Z", "src": "e2e", "line": "0\t30.886582999999998"}
+{"t": 163.003, "wall": "2026-11-16T15:35:27Z", "src": "e2e", "line": "1000\t0.527375"}
+{"t": 163.003, "wall": "2026-11-16T15:35:27Z", "src": "e2e", "line": "Avg latency: 0.7600 ms"}
+{"t": 163.003, "wall": "2026-11-16T15:35:27Z", "src": "e2e", "line": "Percentiles: 50th = 0, 99th = 2, 99.9th = 6"}
+{"t": 163.003, "wall": "2026-11-16T15:35:27Z", "src": "sys", "line": "done"}

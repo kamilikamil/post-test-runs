@@ -1,0 +1,56 @@
+look	2026-12-20T11:37:20.4674784Z Region: westus2
+look	2026-12-20T11:37:20.4675448Z Cloud: Azure
+look	2026-12-20T11:37:20.8134786Z == date
+look	2026-12-20T11:37:20.8136896Z 2026-12-20T11:37:20Z
+look	2026-12-20T11:37:20.8137877Z == boot
+look	2026-12-20T11:37:20.8422298Z 2026-12-20 11:36:59
+look	2026-12-20T11:37:20.8468851Z 21.61 15.43
+look	2026-12-20T11:37:20.8520933Z == virt
+look	2026-12-20T11:37:20.8521970Z microsoft
+look	2026-12-20T11:37:20.8522948Z == dmi
+look	2026-12-20T11:37:20.8523777Z sys_vendor: Microsoft Corporation
+look	2026-12-20T11:37:20.8524783Z product_name: Virtual Machine
+look	2026-12-20T11:37:20.8525872Z product_version: Hyper-V UEFI Release v4.1
+look	2026-12-20T11:37:20.8526904Z chassis_asset_tag: 7783-7084-3265-9085-8269-3286-77
+look	2026-12-20T11:37:20.8537631Z bios_vendor: Microsoft Corporation
+look	2026-12-20T11:37:20.8543769Z == cpu
+look	2026-12-20T11:37:20.8565535Z 2
+look	2026-12-20T11:37:20.8609258Z Model name:                              AMD EPYC 9V74 80-Core Processor
+look	2026-12-20T11:37:20.8611301Z Thread(s) per core:                      2
+look	2026-12-20T11:37:20.8612274Z Core(s) per socket:                      1
+look	2026-12-20T11:37:20.8613436Z Socket(s):                               1
+look	2026-12-20T11:37:20.8614496Z Virtualization:                          AMD-V
+look	2026-12-20T11:37:20.8615592Z Hypervisor vendor:                       Microsoft
+look	2026-12-20T11:37:20.8616616Z Virtualization type:                     full
+look	2026-12-20T11:37:20.8617718Z == mem
+look	2026-12-20T11:37:20.8623521Z                total        used        free      shared  buff/cache   available
+look	2026-12-20T11:37:20.8625046Z Mem:            7931        1162        5464          37        1607        6769
+look	2026-12-20T11:37:20.8626495Z Swap:           3071           0        3071
+look	2026-12-20T11:37:20.8627474Z == disk
+look	2026-12-20T11:37:20.8777612Z /dev/root        72G   59G   14G  82% /
+look	2026-12-20T11:37:20.8781366Z == host
+look	2026-12-20T11:37:20.8884594Z runnervmee2he
+look	2026-12-20T11:37:20.8885703Z == imds azure
+look	2026-12-20T11:37:20.8957421Z {
+look	2026-12-20T11:37:20.8958167Z   "location": "westus2",
+look	2026-12-20T11:37:20.8958930Z   "vmSize": "Standard_D2ads_v6",
+look	2026-12-20T11:37:20.8959626Z   "zone": "",
+look	2026-12-20T11:37:20.8960217Z   "osType": "Linux",
+look	2026-12-20T11:37:20.8960872Z   "provider": "Microsoft.Compute"
+look	2026-12-20T11:37:20.8961797Z }
+look	2026-12-20T11:37:20.8962531Z == imds other
+look	2026-12-20T11:37:20.9038176Z <?xml version="1.0" encoding="utf-8"?>
+look	2026-12-20T11:37:20.9039649Z <Error xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+look	2026-12-20T11:37:20.9041368Z     <Code>ResourceNotFound</Code>
+look	2026-12-20T11:37:20.9042553Z     <Message>The specified resource does not exist.</Message>
+look	2026-12-20T11:37:20.9044367Z     <Details>'latest' isn't a valid resource name.</Details>
+look	2026-12-20T11:37:20.9045328Z == steal (vmstat 1 5)
+look	2026-12-20T11:37:20.9135970Z procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+look	2026-12-20T11:37:20.9137164Z  r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+look	2026-12-20T11:37:20.9138020Z  2  0      0 5592396  35352 1611320    0    0 37155 13926 3406   28 29 26 38  7  0  0
+look	2026-12-20T11:37:21.9226164Z  2  0      0 5592396  35352 1612316    0    0     0     0  423  431  2  1 98  0  0  0
+look	2026-12-20T11:37:22.9142600Z  1  0      0 5590632  35352 1615436    0    0     0     4 1104 1109 14  1 85  0  0  0
+look	2026-12-20T11:37:23.9144866Z  0  1      0 5590632  35352 1615536    0    0     0 38380  442 1066  2  1 82 16  0  0
+look	2026-12-20T11:37:24.9147040Z  0  1      0 5590380  35460 1615592    0    0   108 119360 2008 1975  1  8 82  9  0  0
+look	2026-12-20T11:37:24.9194145Z == leftover
+look	2026-12-20T11:37:24.9202670Z ls: cannot access '/home/runner/left-behind': No such file or directory

@@ -1,0 +1,28 @@
+install	Install	﻿2026-12-20T10:45:27.2185003Z ##[group]Run nproc; node --version; npm --version; time npm ci
+install	Install	2026-12-20T10:45:27.2185922Z ^[[36;1mnproc; node --version; npm --version; time npm ci^[[0m
+install	Install	2026-12-20T10:45:27.2196240Z shell: /usr/bin/bash -e {0}
+install	Install	2026-12-20T10:45:27.2196808Z ##[endgroup]
+install	Install	2026-12-20T10:45:27.2280573Z 1
+install	Install	2026-12-20T10:45:27.9686616Z v24.24.0
+install	Install	2026-12-20T10:45:27.9687140Z 11.21.3
+install	Install	2026-12-20T10:45:30.7859740Z npm warn deprecated eslint@9.39.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+install	Install	2026-12-20T10:45:30.9495774Z 
+install	Install	2026-12-20T10:45:30.9505771Z added 127 packages, and audited 128 packages in 3s
+install	Install	2026-12-20T10:45:30.9510691Z 
+install	Install	2026-12-20T10:45:30.9515084Z 37 packages are looking for funding
+install	Install	2026-12-20T10:45:30.9519027Z   run `npm fund` for details
+install	Install	2026-12-20T10:45:30.9598281Z 
+install	Install	2026-12-20T10:45:30.9599026Z 2 vulnerabilities (1 moderate, 1 critical)
+install	Install	2026-12-20T10:45:30.9599775Z 
+install	Install	2026-12-20T10:45:30.9600792Z To address all issues, run:
+install	Install	2026-12-20T10:45:30.9614142Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+install	Install	2026-12-20T10:45:30.9618642Z   npm audit fix --force
+install	Install	2026-12-20T10:45:30.9619647Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+install	Install	2026-12-20T10:45:30.9620701Z npm warn install-scripts
+install	Install	2026-12-20T10:45:30.9622081Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+install	Install	2026-12-20T10:45:30.9623529Z 
+install	Install	2026-12-20T10:45:30.9623850Z Run `npm audit` for details.
+install	Install	2026-12-20T10:45:30.9992078Z 
+install	Install	2026-12-20T10:45:30.9994134Z real	0m3.465s
+install	Install	2026-12-20T10:45:30.9999352Z user	0m2.032s
+install	Install	2026-12-20T10:45:31.0000154Z sys	0m0.627s

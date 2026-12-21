@@ -1,0 +1,9 @@
+== run 1
+tcp 0.262509  tls 0.523036  first byte 0.781430  total 0.781465  new connections 1
+tcp 0.000000  tls 0.000000  first byte 0.258883  total 0.258925  new connections 0
+== run 2
+tcp 0.263054  tls 0.525776  first byte 0.786302  total 0.786341  new connections 1
+tcp 0.000000  tls 0.000000  first byte 0.259770  total 0.259804  new connections 0
+== run 3
+tcp 0.257357  tls 0.514959  first byte 0.770706  total 0.770742  new connections 1
+tcp 0.000000  tls 0.000000  first byte 0.254468  total 0.254527  new connections 0

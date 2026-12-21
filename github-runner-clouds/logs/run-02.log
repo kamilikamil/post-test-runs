@@ -1,0 +1,15 @@
+first	2026-12-20T11:38:49.5645734Z Region: centralus
+first	2026-12-20T11:38:49.5646265Z Cloud: Azure
+first	2026-12-20T11:38:49.9164827Z runnervmee2he
+first	2026-12-20T11:38:49.9185873Z 2026-12-20 11:38:31
+first	2026-12-20T11:38:49.9387273Z 0031a9b1
+first	2026-12-20T11:38:49.9388119Z centralus
+first	2026-12-20T11:38:49.9414292Z written by the first job
+second	2026-12-20T11:39:00.9002896Z Region: southcentralus
+second	2026-12-20T11:39:00.9003846Z Cloud: Azure
+second	2026-12-20T11:39:01.2978982Z runnervmee2he
+second	2026-12-20T11:39:01.3229931Z 2026-12-20 11:37:54
+second	2026-12-20T11:39:01.3484530Z cat: /home/runner/note.txt: No such file or directory
+second	2026-12-20T11:39:01.3486129Z 301ec1ea
+second	2026-12-20T11:39:01.3489009Z southcentralus
+second	2026-12-20T11:39:01.3490953Z no note: this is another machine

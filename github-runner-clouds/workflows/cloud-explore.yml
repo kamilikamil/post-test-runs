@@ -1,0 +1,22 @@
+name: cloud-explore
+on: workflow_dispatch
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: inside
+        run: |
+          echo "== date"; date -u +%FT%TZ
+          echo "== boot"; uptime -s; cat /proc/uptime
+          echo "== virt"; systemd-detect-virt || true
+          echo "== dmi"; for f in sys_vendor product_name product_version chassis_asset_tag bios_vendor; do printf '%s: ' $f; cat /sys/class/dmi/id/$f 2>/dev/null || echo "-"; done
+          echo "== cpu"; nproc; lscpu | grep -E 'Model name|Hypervisor|Virtualization|Socket|Thread|Core'
+          echo "== mem"; free -m
+          echo "== disk"; df -h / | tail -1
+          echo "== host"; hostname
+          echo "== imds azure"; curl -s -m 3 -H Metadata:true "http://169.254.169.254/metadata/instance/compute?api-version=2021-02-01" | jq '{location, vmSize, zone, osType, provider}' || echo "no azure imds"
+          echo "== imds other"; curl -s -m 3 http://169.254.169.254/latest/meta-data/ | head -5 || true
+          echo "== steal (vmstat 1 5)"; vmstat 1 5
+          echo "== leftover"; ls -la ~/left-behind 2>&1 || true
+          echo hello > ~/left-behind

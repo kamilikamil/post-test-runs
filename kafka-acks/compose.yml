@@ -1,0 +1,43 @@
+# 1 KRaft controller + 3 brokers, official image. No ports are published to the host.
+x-b: &b
+  image: apache/kafka:4.1.0
+  environment: &env
+    KAFKA_PROCESS_ROLES: broker
+    KAFKA_CONTROLLER_QUORUM_VOTERS: "100@ctl:9093"
+    KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+    KAFKA_LISTENERS: "PLAINTEXT://:9092"
+    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT"
+    KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+    KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+services:
+  ctl:
+    image: apache/kafka:4.1.0
+    container_name: ctl
+    hostname: ctl
+    environment:
+      KAFKA_NODE_ID: 100
+      KAFKA_PROCESS_ROLES: controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "100@ctl:9093"
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENERS: "CONTROLLER://:9093"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT"
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+  kafka-1:
+    <<: *b
+    container_name: kafka-1
+    hostname: kafka-1
+    environment: { <<: *env, KAFKA_NODE_ID: 1, KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka-1:9092" }
+  kafka-2:
+    <<: *b
+    container_name: kafka-2
+    hostname: kafka-2
+    environment: { <<: *env, KAFKA_NODE_ID: 2, KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka-2:9092" }
+  kafka-3:
+    <<: *b
+    container_name: kafka-3
+    hostname: kafka-3
+    environment: { <<: *env, KAFKA_NODE_ID: 3, KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka-3:9092" }

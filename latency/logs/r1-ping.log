@@ -1,0 +1,15 @@
+== dxb speed.cloudflare.com 2026-12-20T11:00:03Z
+10 packets transmitted, 10 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 8.527/9.216/11.337/0.750 ms
+== fsn1 fsn1-speed.hetzner.com 2026-12-20T11:00:12Z
+10 packets transmitted, 10 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 132.053/132.723/134.233/0.607 ms
+== sin sin-speed.hetzner.com 2026-12-20T11:00:21Z
+10 packets transmitted, 10 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 93.799/94.492/96.068/0.592 ms
+== ash ash-speed.hetzner.com 2026-12-20T11:00:30Z
+10 packets transmitted, 10 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 179.816/180.387/182.359/0.705 ms
+== hil hil-speed.hetzner.com 2026-12-20T11:00:40Z
+10 packets transmitted, 10 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 253.771/254.251/256.373/0.734 ms

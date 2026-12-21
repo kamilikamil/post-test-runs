@@ -1,0 +1,17 @@
+run-06 job test runner=ubuntu-latest cancelled job_s=74
+  Set up job: success 0 s
+  Start the dev server: cancelled 72 s
+  Run the tests: skipped 0 s
+  Complete job: success 0 s
+run-07 job test runner=ubuntu-latest cancelled job_s=42
+  Set up job: success 0 s
+  Run actions/checkout@v4: success 1 s
+  Slow suite: cancelled 37 s
+  Post Run actions/checkout@v4: success 0 s
+  Complete job: success 0 s
+run-08 job test runner=ubuntu-latest success job_s=126
+  Set up job: success 1 s
+  Run actions/checkout@v4: success 1 s
+  Slow suite: success 120 s
+  Post Run actions/checkout@v4: success 1 s
+  Complete job: success 0 s

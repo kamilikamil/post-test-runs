@@ -1,0 +1,29 @@
+name: cache
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [none, cache]
+      runner:
+        type: choice
+        options: [ubuntu-latest, ubuntu-slim]
+jobs:
+  install:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: cachedemo
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore npm cache
+        if: inputs.mode == 'cache'
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('cachedemo/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+      - name: Install
+        run: nproc; node --version; npm --version; time npm ci

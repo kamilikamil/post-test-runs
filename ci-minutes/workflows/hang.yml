@@ -1,0 +1,11 @@
+name: hang
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Start the dev server
+        run: node -e "require('http').createServer().listen(3000, () => console.log('listening on 3000'))"
+      - name: Run the tests
+        run: echo "tests ran"

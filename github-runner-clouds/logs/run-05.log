@@ -1,0 +1,11 @@
+first	2026-12-20T11:47:55.9390923Z Region: centralus
+first	2026-12-20T11:47:55.9391563Z Cloud: Azure
+first	2026-12-20T11:47:56.1860938Z job started 11:47:56, machine booted 2026-12-20 11:45:32
+first	2026-12-20T11:47:56.1991215Z maker: Microsoft Corporation
+first	2026-12-20T11:47:56.1992524Z cpu: INTEL(R) XEON(R) PLATINUM 8573C, 2 cores for this job
+first	2026-12-20T11:47:56.2113920Z azure region: centralus, size: Standard_D2ds_v6
+second	2026-12-20T11:48:05.1654438Z Region: eastus2
+second	2026-12-20T11:48:05.1654939Z Cloud: Azure
+second	2026-12-20T11:48:05.8396425Z job started 11:48:05, machine booted 2026-12-20 11:47:47
+second	2026-12-20T11:48:05.8404430Z cat: /home/runner/note.txt: No such file or directory
+second	2026-12-20T11:48:05.8408083Z the note is gone
